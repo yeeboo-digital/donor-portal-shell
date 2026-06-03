@@ -565,3 +565,9 @@ p.lastgift-amount { font-size: 30px !important; color: var(--brand-primary); mar
 
 .input-group { width: 100%; }
 #ccUpdate { display: none; }
+
+/* ---------- Inline SVG tab icons (no Font Awesome dependency) ---------- */
+.tablink svg.tabicon { width: 22px; height: 22px; margin-right: 5px; color: var(--brand-ink); vertical-align: middle; }
+.tablink:hover svg.tabicon,
+.tablink.active svg.tabicon { color: #fff; }
+@media (max-width: 767px) { .tablink svg.tabicon { margin-right: 0; margin-top: 30px; } }
