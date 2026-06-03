@@ -571,3 +571,9 @@ p.lastgift-amount { font-size: 30px !important; color: var(--brand-primary); mar
 .tablink:hover svg.tabicon,
 .tablink.active svg.tabicon { color: #fff; }
 @media (max-width: 767px) { .tablink svg.tabicon { margin-right: 0; margin-top: 30px; } }
+
+/* ---------- Built-with credit (Yeeboo Digital) ---------- */
+.yd-credit { text-align: center; font-family: var(--brand-font); font-size: 13px; line-height: 1.5; color: var(--brand-muted); padding: 16px 15px 28px; }
+.yd-credit a { color: var(--brand-muted); text-decoration: underline; }
+.yd-credit a:hover { color: var(--brand-primary); }
+.yd-credit .yd-heart { font-style: normal; }
