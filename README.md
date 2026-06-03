@@ -1,6 +1,6 @@
-# Donor Portal Shell (Luminate Online)
+# Luminate Online Donor Portal and Service Centre
 
-A re-brandable donor self-service portal for **Luminate Online** (PageBuilder).
+A re-brandable donor self-service portal for **Blackbaud Luminate Online** (PageBuilder).
 A product shell that can be re-skinned per brand by editing one config file.
 
 ## What it does
