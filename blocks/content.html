@@ -310,10 +310,9 @@
     <input name="cons_id" value="[[S1:cons_id]]" type="hidden">
     <input type="hidden" name="s_locale" value="[[S72:locale]]">
 
-  <div style="display:none;">
-  <strong>Added Interests</strong><input id="add_interest_ids" name="add_interest_ids" value="" type="text">
-  <strong>Removed Interests</strong><input id="remove_interest_ids" name="remove_interest_ids" value="" type="text">
-  </div>
+  <!-- Hidden fields populated by JS on submit (interest IDs added / removed). Required by the API. -->
+  <input id="add_interest_ids" name="add_interest_ids" value="" type="hidden">
+  <input id="remove_interest_ids" name="remove_interest_ids" value="" type="hidden">
 
   <div class="form-group interest-row">
     <div class="col-sm-offset-1 col-sm-10 col-xs-12">
