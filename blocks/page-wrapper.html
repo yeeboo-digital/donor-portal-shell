@@ -1,0 +1,137 @@
+<!-- Generic page wrapper (PageBuilder template body) -->
+<!-- Rebrand: replace {{TOKENS}} (see brand.config.md) -->
+<!-- English-only shell. Icons use Font Awesome 6 Free (`fas`). -->
+
+[[S51:reus_supporter_centre_header]]
+
+<!-- ********** START: Supporter Centre wrapper ********* -->
+<div class="container">
+    <div class="row">
+        <div class="col-xs-12">
+            <div id="supp-wrapper">
+                <!-- *****************  Conditional login/logout ****************-->
+                [[?xx::x[[S1:user_name]]x::<!-- NOT LOGGED IN -->
+                <div id="supp-login" class="clearfix">
+                    <div class="col-xs-12">
+                        <h1>{{PORTAL_TITLE}}</h1>
+                        <h3>Log in to manage your supporter account:</h3>
+                    </div>
+                    <div id="login-form" class="col-sm-7">
+                        <form id="LogonForm" name="LogonForm" action="https://{{LO_SECURE_DOMAIN}}/site/UserLogin" method="post" target="_top" class="form-horizontal">
+                            <input id="NEXTURL" type="hidden" value="https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}" name="NEXTURL">
+                            <span class="Hint"><span style="color: red;">*</span> = Required Fields</span>
+                            <div class="form-group required loguser">
+                                <label for="USERNAME2" class="col-xs-4 control-label"><span style="color: red;">*</span> Username:</label>
+                                <div class="col-xs-8 col-sm-6">
+                                    <input type="text" value="" name="USERNAME" title="User Name" id="USERNAME2" maxlength="60" size="20" placeholder="Username" required="required" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group required logpass">
+                                <label for="Password2" class="col-xs-4 control-label"><span style="color: red;">*</span> Password:</label>
+                                <div class="col-xs-8 col-sm-6">
+                                    <input type="password" maxlength="30" size="20" value="" name="Password" title="Password" id="Password2" placeholder="Password" required="required" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group subbtn">
+                                <div class="col-xs-offset-4 col-xs-8 col-sm-6">
+                                    <button id="login" class="btn btn-primary" type="submit" name="login">Login</button>
+                                </div>
+                            </div>
+                            <p><strong>Hint:</strong> Default username is typically your email address. Or use your social login</p>
+                        </form>
+                        <div class="sociallogin" style="margin-top: 20px;">
+                            <div>[[S202]]</div>
+                        </div>
+                        <p>
+                            <a href="UserLogin?CMD=ForgotPassword&NEXTURL=[[S8]]" target="blank">Need your password?</a><br />
+                            <a href="UserLogin?CMD=ForgotLogin&NEXTURL=[[S8]]" target="blank">Need help logging in?</a><br />
+                            <a href="{{LINK_REGISTER}}" target="blank">Want to register now?</a>
+                        </p>
+                    </div><!-- //#login-form -->
+                    <div id="login-info" class="col-sm-5">
+                        <h3>Your Supporter Centre:</h3>
+                        <ul>
+                            <li>Review and update your contact information</li>
+                            <li>Manage your e-mail preferences and subscriptions</li>
+                            <li>Change your user name &amp; password</li>
+                            <li>Update your donation information</li>
+                        </ul>
+                    </div>
+                </div><!-- //#supp-login -->
+
+                :: <!-- AFTER LOGGED IN -->
+
+                <!-- Custom session timeout control -->
+                <script type="text/javascript">
+                    var keepAliveString = "keepAlive2('', 'https://{{LO_SECURE_DOMAIN}}/site/UserLogin?logout=logout&NEXTURL=[[T1:https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}]]', '[[S29:SESSION_ID]]', '{{LO_JSESSION_COOKIE}}', '{{LO_SERVLET_PATH}}', false)";
+                    setTimeout(keepAliveString, 480000);
+                    function resetTimeout() {
+                        setTimeout(keepAliveString, 480000);
+                    }
+                </script>
+                <!-- Maintain login as per SSO -->
+                <img src="https://{{LO_SECURE_DOMAIN}}/site/PixelServer">
+                <div id="supp-greeting">
+                    <span class="strong" style="font-size:30px;">Welcome back, [[S1:first_name]].</span><br>Not you, <a href="UserLogin?logout=&NEXTURL=[[T1:https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}]]">log out</a>.
+                </div>
+                <img src="{{BANNER_IMAGE_URL}}" alt="{{BANNER_IMAGE_ALT}}" style="width: 100%;margin: 30px 0px;">
+                <h1>{{PORTAL_TITLE}}</h1>
+                <p>Welcome! On this page you can update your contact information, select your email subscription preferences and manage your monthly gift. If you are having any difficulties, please contact our <a href="{{LINK_DONOR_SERVICES}}" target="_blank">Donor Services team</a>. Thank you for supporting {{ORG_LONG_NAME}}!</p>
+                <div id="supp-content" class="row">
+                    <div id="supp-main" class="col-sm-9">
+                        <!-- Conditional nav for pagename={{PAGENAME}} -->
+                        [[?x{{PAGENAME}}x::x[[S334:pagename]]x::
+                        <!-- Menu for this supporter centre page -->
+                        <div id="tab-menu">
+                            <div class="tablink" id="tab-giving" onclick="openTab(event, 'giving-content')">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                <div class="tabtitle">My Giving</div>
+                            </div>
+                            <div class="tablink" id="tab-contact" onclick="openTab(event, 'contact-content')">
+                                <i class="fas fa-address-card"></i>
+                                <div class="tabtitle">My Contact Information</div>
+                            </div>
+                            <!-- <div class="tablink" id="tab-communication" onclick="openTab(event, 'communication-content')">
+                                <i class="fas fa-envelope"></i>
+                                <div class="tabtitle">My Communication</div>
+                            </div> -->
+                        </div> <!-- //#tab-menu -->
+                        ::
+                        <!-- Menu for all other pages -->
+                        <div id="tab-menu">
+                            <div class="tablink active" id="tab-giving" onclick="location='https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}#giving'">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                <div class="tabtitle">My Giving</div>
+                            </div>
+                            <div class="tablink" id="tab-contact" onclick="location='https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}#contact'">
+                                <i class="fas fa-address-card"></i>
+                                <div class="tabtitle">My Contact Information</div>
+                            </div>
+                            <!-- <div class="tablink" id="tab-communication" onclick="location='https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}#communication'">
+                                <i class="fas fa-envelope"></i>
+                                <div class="tabtitle">My Communication</div>
+                            </div> -->
+                        </div><!--  //#tab-menu -->
+                        ]]
+                        <div id="tab-content">
+                            <!-- START: supportercentre content S63:{{CONTENT_BLOCK_ID}} -->
+                            [[S63:{{CONTENT_BLOCK_ID}}]]
+                            <!-- END: supportercentre content -->
+                        </div><!-- //#tab-content -->
+                    </div><!-- //#supp-main -->
+                    <div id="supp-sidebar" class="col-sm-3">
+                        <h1>Get Involved</h1>
+                        <p><a href="{{LINK_DONATE}}" target="_blank">Donate</a></p>
+                        <p><a href="{{LINK_FUNDRAISE}}" target="_blank">Fundraise</a></p>
+                        <p><a href="{{LINK_MORE_WAYS}}" target="_blank">More Ways to Help</a></p>
+                        <p><a href="{{LINK_DONOR_FAQS}}" target="_blank">Donor Services and FAQs</a></p>
+                    </div><!-- //#supp-sidebar -->
+                </div><!-- //#supp-content -->
+                ]] <!-- END Conditional Login/Logout  -->
+            </div><!-- //#supp-wrapper -->
+        </div>
+    </div>
+</div>
+<!-- ********** END Supporter Centre wrapper *********** -->
+
+[[S51:reus_supporter_centre_footer]]

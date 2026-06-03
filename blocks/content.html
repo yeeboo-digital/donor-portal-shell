@@ -1,0 +1,476 @@
+<!-- Generic page content rendered in place of [[S63:{{CONTENT_BLOCK_ID}}]] -->
+<!-- Rebrand: replace {{TOKENS}} (see brand.config.md) -->
+<!-- Region <select> lists: paste from partials/region-select.html where marked. -->
+<!-- Note: debug/test blocks and bilingual conditionals removed from this shell. -->
+
+<div class="tab-container" id="giving-content">
+  <div class="tab-header">
+    <h1>My Giving</h1>
+  </div>
+
+  <p>Here you can find information about your recent donation history, manage your monthly giving and request a tax receipt. If this information is incorrect, please contact our Donor Services team.</p>
+
+  <div class="">
+  <div id="lastgift" class="col-xs-12">
+  [[?xxnullx::x[[S1:last_trans_amount]]x::<!-- last_trans_amount has no value -->
+    <h3>Your donation helps support our life-saving work around the world.</h3>
+    <p><a href="{{LINK_DONATE}}" class="btn btn-primary" target="_blank">Donate Now</a></p>
+  ::
+    <!-- has last_trans_amount -->
+    <h3>Thank you for your last gift of:</h3>
+    <p class="lastgift-amount">[[S1:last_trans_amount]]</p>
+  ]]
+  </div>
+  </div>
+
+  <!-- Conditional First Gift / First Transaction / blank -->
+  [[?xnullxx::x[[S1:external_first_gift_date]]x::
+    [[?xnullxx::x[[S1:first_trans_date]]x::
+      <!-- No Donation Record - show blank -->
+    ::
+      <p><strong>Donor since:</strong> [[S1:first_trans_date]]</p>
+    ]]
+  ::
+    <p><strong>Donor since:</strong> [[S1:external_first_gift_date]]</p>
+  ]]
+
+  <p><strong>Your gift total this year:</strong>  [[S1:curr_year_total_trans_amount]]</p>
+
+  [[?xnullxx::x[[S1:last_trans_date]]x::
+    <!-- No data - show blank -->
+  ::
+    <p><strong>Your most recent gift date:</strong> [[S1:last_trans_date]]</p>
+  ]]
+
+  <!-- Monthly-donor credit-card update (group {{GROUP_MONTHLY_DONORS}} = monthly donors) -->
+  [[?[[?xNon-Donorx::x[[S1:donor_status]]x::TRUE::FALSE]]x[[S45:{{GROUP_MONTHLY_DONORS}}]]::FALSExTRUE::<!-- This is a monthly donor -->
+    <script src='https://payments.blackbaud.com/Checkout/bbCheckout.2.0.js'></script>
+    <hr>
+    <button id="toggleButton" class="btn btn-primary">Update Credit Card Information</button>
+    <div id="ccUpdate">
+      <div id="ccUpdateResponse" class="responseMessage alert"></div>
+      <form id="updateRecurringCreditCardInfo" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRRecurringAPI">
+        <input name="auth" value="[[S86:true]]" type="hidden">
+        <input name="v" value="1.0" type="hidden">
+        <input name="method" value="updateRecurringCheckoutPaymentInfo" type="hidden">
+        <input type="hidden" name="s_locale" value="[[S72:locale]]">
+        <input type="hidden" name="recurring_gift_id" id="recurring_gift_id" value="">
+
+        <h2 class="text-center">Update Credit Card Information</h2>
+        <div class="row mb-3">
+            <div class="col-12 col-md-6">
+                <label for="billing_first_name" class="form-label">First Name:</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="billing_first_name" name="billing_first_name" value="[[S1:first_name]]" required>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="billing_last_name" class="form-label">Last Name:</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="billing_last_name" name="billing_last_name" value="[[S1:last_name]]" required>
+                </div>
+            </div>
+        </div>
+          <div class="row mb-3">
+            <div class="col-12 col-md-6">
+              <label for="billing_street1" class="form-label">Street 1:</label>
+              <div class="input-group mb-3">
+                  <input type="text" class="form-control" id="billing_street1" name="billing_street1" value="[[S1:home_street1]]" required>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="billing_street2" class="form-label">Street 2:</label>
+              <div class="input-group mb-3">
+                  <input type="text" class="form-control" id="billing_street2" name="billing_street2" value="[[S1:home_street2]]">
+              </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-12 col-md-6">
+                <label for="billing_city" class="form-label">City:</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="billing_city" name="billing_city" value="[[S1:home_city]]" required>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="billing_state" class="form-label">Province/State:</label>
+                <div class="input-group mb-3">
+                  <!-- PASTE: province/state <select> from partials/region-select.html
+                       (use name="billing_state" id="billing_state") -->
+                </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-12 col-md-6">
+                <label for="billing_country" class="form-label">Country:</label>
+                <div class="input-group mb-3">
+                  <!-- PASTE: country <select> from partials/region-select.html
+                       (use name="billing_country" id="billing_country") -->
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="billing_zip" class="form-label">Postal Code/ZIP:</label>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="billing_zip" name="billing_zip" value="[[S1:home_zip]]" required>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 btn-container">
+            <input type="hidden" id="checkout_transaction_token" name="checkout_transaction_token" value="" />
+            <button type="button" id="update-credit-card-button" class="btn btn-primary w-100" disabled="disabled">Update Credit Card</button>
+            <button type="submit" id="submit-credit-card-update-button" class="btn btn-primary hide" disabled="disabled">Submit update</button>
+        </div>
+    </form>
+  </div>
+  ::<!-- Not a monthly donor -->]]
+
+
+  [[?xNon-Donorx::x[[S1:donor_status]]x::
+    <!-- This is NOT a donor -->
+  ::<!-- This is a donor -->
+    <hr>
+    <p>Request your Tax Receipt:</p>
+    <!-- =================== RECEIPT REQUEST SURVEY {{SURVEY_RECEIPT}} ============================ -->
+    <div id="receipt-request">
+    <div id="receiptResponse" class="responseMessage alert"></div>
+    <form id="receipt-form" class="form-horizontal" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRSurveyAPI">
+      <input type="hidden" name="v" value="1.0">
+      <input type="hidden" name="method" value="submitSurvey">
+      <input type="hidden" name="survey_id" value="{{SURVEY_RECEIPT}}">
+      <input type="hidden" name="s_locale" value="[[S72:locale]]">
+
+      <div class="form-group" style="display:none;"><!-- Keep input hidden -->
+        <label for="question_1400" class="col-sm-3 col-md-2 control-label">Form Information (Constituent Info):</label>
+        <div class="col-sm-6">
+          <textarea rows="5" name="question_1400" id="question_1400" class="form-control">Receipt request from:
+          First name: [[S1:first_name]]
+          Last name: [[S1:last_name]]
+          Email: [[S1:primary_email]]</textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="question_3041" class="col-sm-3 col-md-2 control-label">Tax year:</label>
+        <div class="col-sm-6">
+          <!-- TODO: keep this tax-year list current on each deploy -->
+          <select name="question_3041" id="question_3041" required>
+            <option value="NOREPLY">Please select response</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            </select>
+        </div>
+      </div>
+
+      <div>
+        <button id="submit-receipt" type="submit" class="btn btn-primary">Request Receipt</button>
+      </div>
+    </form>
+    </div> <!-- //#receipt-request -->
+  ]]
+
+      </div>
+  <!-- ///////////////////////////// END #giving-content ///////////////////////////// -->
+
+
+      <div class="tab-container" id="contact-content">
+        <div class="tab-header">
+          <h1>My Contact Information</h1>
+          <p>Moved? Please update your contact information below:</p>
+        </div>
+        <p>Update your contact information below:</p>
+
+  <div id="contactResponse" class="responseMessage alert"></div>
+
+  <form id="contact-form" class="form-horizontal" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRConsAPI">
+
+  <input name="auth" value="[[S86:true]]" type="hidden">
+  <input name="v" value="1.0" type="hidden">
+  <input name="method" value="update" type="hidden">
+  <input name="cons_id" value="[[S1:cons_id]]" type="hidden">
+  <input type="hidden" name="s_locale" value="[[S72:locale]]">
+
+  <div class="form-group required">
+    <label for="first-name" class="col-sm-4 control-label">First Name:</label>
+    <div class="col-sm-6">
+      <input type="text" name="first_name" class="form-control" id="first-name" value="[[S1:first_name]]" required="required">
+    </div>
+  </div>
+  <div class="form-group required">
+    <label for="last-name" class="col-sm-4 control-label">Last Name:</label>
+    <div class="col-sm-6">
+      <input type="text" name="last_name" class="form-control" id="last-name" value="[[S1:last_name]]" required="required">
+    </div>
+  </div>
+  <hr>
+  <div class="form-group required">
+    <label for="user-name" class="col-sm-4 control-label">Username:</label>
+    <div class="col-sm-6">
+      <input type="text" name="user_name" class="form-control" id="user-name" value="[[S1:user_name]]" required="required">
+    </div>
+  </div>
+  <div class="form-group required">
+    <label for="email" class="col-sm-4 control-label">Email Address:</label>
+    <div class="col-sm-6">
+      <input type="email" name="primary_email" class="form-control" id="email" value="[[S1:primary_email]]" required="required">
+    </div>
+  </div>
+  <hr>
+  <div class="form-group">
+    <label for="mobile-phone" class="col-sm-4 control-label">Mobile Phone:</label>
+    <div class="col-sm-6">
+      <input type="text" name="mobile_phone" class="form-control" id="mobile-phone" value="[[S1:mobile_phone]]">
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="home-phone" class="col-sm-4 control-label">Home Phone:</label>
+    <div class="col-sm-6">
+      <input type="text" name="home_phone" class="form-control" id="home-phone" value="[[S1:home_phone]]">
+    </div>
+  </div>
+  <hr>
+  <div class="form-group">
+    <label for="home-street1" class="col-sm-4 control-label">Street 1:</label>
+    <div class="col-sm-6">
+      <input type="text" name="home_street1" class="form-control" id="home-street1" value="[[S1:home_street1]]">
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="home-street2" class="col-sm-4 control-label">Street 2:</label>
+    <div class="col-sm-6">
+      <input type="text" name="home_street2" class="form-control" id="home-street2" value="[[S1:home_street2]]">
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="home-city" class="col-sm-4 control-label">City:</label>
+    <div class="col-sm-6">
+      <input type="text" name="home_city" class="form-control" id="home-city" value="[[S1:home_city]]">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="home-stateprov" class="col-sm-4 control-label">Province/State:</label>
+    <div class="col-sm-6">
+      <!-- PASTE: province/state <select> from partials/region-select.html (home_stateprov variant) -->
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="home-zip" class="col-sm-4 control-label">Postal Code/ZIP:</label>
+    <div class="col-sm-6">
+      <input type="text" name="home_zip" class="form-control" id="home-zip" value="[[S1:home_zip]]">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="home-country" class="col-sm-4 control-label">Country:</label>
+    <div class="col-sm-6">
+      <!-- PASTE: country <select> from partials/region-select.html (home_country variant) -->
+    </div>
+  </div>
+
+    <div class="form-group">
+      <div class="col-sm-offset-4 col-sm-6">
+        <button id="submit-contact" type="submit" class="btn btn-primary">Save my Information</button>
+      </div>
+    </div>
+  </form>
+
+  <hr>
+
+  <h2>Update Password</h2>
+  <p>You can reset or update your password by clicking the link below.</p>
+  <p><a href="https://{{LO_SECURE_DOMAIN}}/site/ConsProfileUser?op.dispConsPasswd=" target="_blank">Change password</a></p>
+
+          </div>
+  <!-- //////////////////////// END #contact-content ////////////////////////// -->
+
+
+  <div class="tab-container" id="communication-content">
+
+  <div class="tab-header">
+  <h1>My Communication</h1>
+  </div>
+
+  <!-- =============================== Email Interest Update =============================== -->
+
+  <h2>Email Lists</h2>
+
+  <p>You can update your email subscriptions below to choose the types of emails that you would like to receive from {{ORG_SHORT_NAME}}.</p>
+
+  <div id="interestResponse" class="responseMessage alert"></div>
+
+  <form id="interest-form" class="form-horizontal" method="POST" name="interestForm" action="https://{{LO_SECURE_DOMAIN}}/site/CRConsAPI">
+
+    <input name="auth" value="[[S86:true]]" type="hidden">
+    <input name="method" value="createOrUpdate" type="hidden">
+    <input id="v" name="v" value="1.0" type="hidden">
+    <input name="cons_id" value="[[S1:cons_id]]" type="hidden">
+    <input type="hidden" name="s_locale" value="[[S72:locale]]">
+
+  <div style="display:none;">
+  <strong>Added Interests</strong><input id="add_interest_ids" name="add_interest_ids" value="" type="text">
+  <strong>Removed Interests</strong><input id="remove_interest_ids" name="remove_interest_ids" value="" type="text">
+  </div>
+
+  <div class="form-group interest-row">
+    <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+      <div class="col-xs-1 col-sm-1 text-right">
+        <input id="int-enews" name="interests" value="{{INTEREST_NEWSLETTER}}" class="interests" type="checkbox" [[?xTRUEx::x[[S1:CAT_{{INTEREST_NEWSLETTER}}]]x::checked="checked"::]]>
+      </div>
+      <div class="col-xs-10 col-sm-11">
+        <label for="int-enews">E-Newsletter</label>
+        <p class="interest-desp">Stories and updates on our work, as seen through the eyes of our staff, partners and the people we serve.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group interest-row row">
+    <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+      <div class="col-xs-1 col-sm-1 text-right">
+        <input id="int-events" name="interests" value="{{INTEREST_EVENTS}}" class="interests" type="checkbox" [[?xTRUEx::x[[S1:CAT_{{INTEREST_EVENTS}}]]x::checked="checked"::]]>
+      </div>
+      <div class="col-xs-10 col-sm-11">
+        <label for="int-events">Events</label>
+        <p class="interest-desp">Be the first to hear about webinars, panel discussions, community events and more.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group interest-row">
+    <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+      <div class="col-xs-1 col-sm-1 text-right">
+        <input id="int-warehouse" name="interests" value="{{INTEREST_WAREHOUSE}}" class="interests" type="checkbox" [[?xTRUEx::x[[S1:CAT_{{INTEREST_WAREHOUSE}}]]x::checked="checked"::]]>
+      </div>
+      <div class="col-xs-10 col-sm-11">
+        <label for="int-warehouse">Ethical Gifts</label>
+        <p class="interest-desp">Updates on opportunities to purchase symbolic gifts and send cards to recipients of your choice.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group interest-row">
+    <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+      <div class="col-xs-offset-1 col-xs-10 col-sm-11">
+        <button id="submit-interest" type="submit" class="btn btn-primary">Save My Subscription</button>
+      </div>
+    </div>
+  </div>
+  </form>
+
+  <hr>
+
+  <!-- =============================== Email Opt-In/Out =============================== -->
+
+  <h2>Email Subscription Status</h2>
+
+  <p>Thank you for your support. Please click below to manage your subscription:</p>
+
+  <div id="statusResponse" class="responseMessage alert alert-warning"></div>
+  <div id="updateResponse" class="responseMessage alert"></div>
+  <div id="optOutAlert" class="responseMessage alert alert-warning">Alert! You are currently not receiving emails from us. Please update your email status below to receive emails.</div>
+
+  <div id="email-subscription" class="form-group subscribe-row row">
+    <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+      <div class="col-xs-offset-1 col-xs-10 col-sm-11">
+        <form id="email-opt-out" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRConsAPI">
+          <p>You are currently <strong>subscribed</strong> to receiving emails from us. If you wish to stop receiving all emails, please click below to unsubscribe.</p>
+          <input name="method" value="update" type="hidden">
+          <input name="cons_id" value="[[S1:cons_id]]" type="hidden">
+          <input name="email.accepts_email" value="false" type="hidden">
+          <input type="hidden" name="s_locale" value="[[S72:locale]]">
+          <button id="submit-optout" type="submit" class="btn btn-primary black">Unsubscribe</button>
+        </form>
+
+        <form id="email-opt-in" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRConsAPI">
+          <p>You are currently <strong>unsubscribed</strong> from emails. Would you like to <strong>subscribe</strong>?</p>
+          <input name="method" value="update" type="hidden">
+          <input name="cons_id" value="[[S1:cons_id]]" type="hidden">
+          <input name="email.accepts_email" value="true" type="hidden">
+          <input type="hidden" name="s_locale" value="[[S72:locale]]">
+          <button id="submit-optin" type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div> <!-- //#email-subscription -->
+
+  <!-- =============================== Unsubscribe Feedback Modal =============================== -->
+
+  <div id="unsubModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h2 class="modal-title">Unsubscribe Confirmation</h2>
+        </div>
+        <div class="modal-body">
+          <div id="unsubResponse" class="alert alert-warning">
+            Updated! We're sad to see you go. Please let us know why you've decided to unsubscribe so we can improve our communications.
+          </div>
+          <h3>Email Unsubscribe Feedback</h3>
+          <p>Your feedback is important to us, please let us know your reason for this change (optional):</p>
+
+          <div id="feedbackResponse" class="responseMessage alert"></div>
+
+          <form id="feedback-form" class="form-horizontal" method="POST" action="https://{{LO_SECURE_DOMAIN}}/site/CRSurveyAPI">
+          <input type="hidden" name="v" value="1.0">
+          <input type="hidden" name="method" value="submitSurvey">
+          <input type="hidden" name="survey_id" value="{{SURVEY_UNSUB_FEEDBACK}}">
+          <input type="hidden" name="s_locale" value="[[S72:locale]]">
+
+          <fieldset class="combo" style="width: 100%;">
+          <p class="Hint">(Select one of the available choices or enter a different value.)</p>
+
+          <div class="form-group">
+            <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+              <div class="col-xs-2 col-sm-1 text-right">
+                <input type="radio" name="radio_question_1364" id="radio_question_1364_1" class="radio" value="1" checked="checked" onclick="this.form.text_question_1364.disabled=true;this.form.text_question_1364.value='Other...';this.form.select_question_1364.disabled=false" onkeypress="this.form.text_question_1364.disabled=true;this.form.text_question_1364.value='Other...';this.form.select_question_1364.disabled=false">
+              </div>
+              <div class="col-xs-10 col-sm-11">
+                <span class="combo-field-wrap">
+                  <select name="question_1364" id="select_question_1364">
+                  <option value="NOREPLY">Please select response</option>
+                  <option value="Receive too many emails">Receive too many emails</option>
+                  <option value="Don't receive enough emails">Don't receive enough emails</option>
+                  <option value="The content isn't relevant">The content isn't relevant</option>
+                  <option value="Interest in giving has changed">Interest in giving has changed</option>
+                  <option value="Email address has changed">Email address has changed</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+              <div class="col-xs-2 col-sm-1 text-right">
+                <input type="radio" name="radio_question_1364" id="radio_question_1364_2" class="radio" value="2" onclick="this.form.text_question_1364.disabled=false;this.form.text_question_1364.value='';this.form.select_question_1364.disabled=true;this.form.select_question_1364.value='NOREPLY';" onkeypress="this.form.text_question_1364.disabled=false;this.form.text_question_1364.value='';this.form.select_question_1364.disabled=true;">
+              </div>
+              <div class="col-xs-10 col-sm-11">
+                <span class="combo-field-wrap">
+                <input type="text" name="question_1364" id="text_question_1364" value="Other..." onfocus="this.form.radio_question_1364_2.checked=true;" disabled="">
+                </span>
+              </div>
+            </div>
+          </div>
+          </fieldset>
+          <div class="form-group">
+            <div class="col-sm-offset-1 col-sm-10 col-xs-12">
+              <div class="col-xs-offset-1 col-xs-10 col-sm-11">
+                <button id="submit-feedback" type="submit" class="btn btn-primary">Submit</button>
+              </div>
+            </div>
+          </div>
+          </form>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- //#unsubModal -->
+
+  </div>
+  <!-- ////////////////////////END #communication-content ////////////////////////// -->

@@ -1,0 +1,468 @@
+<!-- Generic reusable block: reus_supporter_centre_js -->
+<!-- Rebrand: replace {{TOKENS}} (see brand.config.md) -->
+<!-- English-only shell: French (fr_CA) conditionals removed. -->
+<!-- NOTE: API key is supplied by the server S-tag {{API_KEY_TAG}} = [[S0:CONVIO_API_KEY]] — never hardcode a key here. -->
+
+<!-- Customization for UserLogin page - add explanation for user -->
+[[?[[S8]]::UserLogin::
+<!-- Current URL contains UserLogin -->
+<script>
+$(function(){
+  $('<br><strong>Recent Subscriber or Donor?</strong><br><span>click on <a href="https://{{LO_SECURE_DOMAIN}}/site/UserLogin?CMD=ForgotPassword">forgot password</a> to set up your new password, using your email address as your user name.</span><br><br>').insertBefore("strong:contains('Why am I being asked for my password?')");
+  $('<br><strong>Recent Subscriber or Donor?</strong><br><span>click on <a href="https://{{LO_SECURE_DOMAIN}}/site/UserLogin?CMD=ForgotPassword">forgot password</a> to set up your new password, using your email address as your user name.</span><br><br>').insertBefore("strong:contains('Are you a new user?')");
+  $("<h1>Welcome to your {{ORG_SHORT_NAME}} Supporter Centre</h1><p>Login to review and update your contact information, manage your e-mail preferences and subscriptions, change your user name & password, update your donation information, and more.</p>").insertBefore("#login-div-content");
+  $("<p style='font-size: 13px; margin:5px;'>Hint: Default username is your email address</p>").insertAfter(".right-block strong:first-of-type");
+});
+</script>
+::<!-- Current URL does not contain UserLogin - Do nothing -->
+]]
+
+<!-- Customization for Constituent Profile Management pages - add Logout link to Constituent Nav -->
+[[?[[S8]]::User::
+  [[?xx::x[[S1:user_name]]x::
+  <!-- do nothing if not logged in. -->
+  ::
+  <!-- if logged in show logout button -->
+  <script>
+  $(function(){
+    $(".cons-nav").append("<li><a href='https://{{LO_SECURE_DOMAIN}}/site/UserLogin?logout=logout&NEXTURL=https://{{LO_SECURE_DOMAIN}}/site/UserLogin'>Logout</a></li>");
+  });
+  </script>
+  ]]
+::<!-- Current URL does not contain User - Do nothing -->
+]]
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/luminateExtend/1.8.1/luminateExtend.js"></script>
+
+<script>
+/* ----------------------------------------------------------
+   Portal configuration — the only values a new brand edits.
+   ---------------------------------------------------------- */
+var portalConfig = {
+  pagename:        '{{PAGENAME}}',
+  secureDomain:    '{{LO_SECURE_DOMAIN}}',
+  nonsecureDomain: '{{LO_NONSECURE_DOMAIN}}',
+  blackbaudZone:   '{{BLACKBAUD_ZONE}}'
+};
+
+// Open tab with URL #shortcut or default to Giving tab
+window.onload = function(){
+  if(window.location.href.indexOf(portalConfig.pagename) > -1) {
+    if($("#supp-content").length){
+      var hash = location.hash.substr(1).toLowerCase();
+      if(!hash) {
+        document.getElementById("tab-giving").click();
+      } else {
+        document.getElementById("tab-"+hash).click();
+      }
+    }
+  }
+}
+
+function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tab-container");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablink");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+</script>
+
+
+<script type="text/javascript">
+$(function() {
+
+luminateExtend.init({
+  apiKey: '[[S0:CONVIO_API_KEY]]',
+  response_format: 'json',
+  path: {
+    nonsecure: 'http://' + portalConfig.nonsecureDomain + '/site/',
+    secure: 'https://' + portalConfig.secureDomain + '/site/'
+  }
+});
+
+/* bind any forms with the "luminateApi" class */
+luminateExtend.api.bind();
+
+
+/*************************** Contact Update **************************/
+
+  window.contactCallback = {
+    error: function(data) {
+      $('.loading').hide();
+      $('#contact-form').show();
+      var errcode = data.errorResponse.code;
+      var response = data.errorResponse.message;
+      $('#contactResponse').html('Alert! Error Code: ' + errcode + ' Error Message : ' + response);
+      $('#contactResponse').addClass('alert-danger').show();
+    },
+    success: function(data) {
+      $('.loading').hide();
+      $('#contact-form').show();
+      var response = data.updateConsResponse.message;
+      $('#contactResponse').html('Success! Thanks for updating your contact information. ' + response);
+      $('#contactResponse').addClass('alert-success').show();
+    }
+  };
+
+  $('#contact-form').submit(function(e) {
+    e.preventDefault();
+    var $conForm = $('#contact-form');
+    $('#contactResponse').html('').hide();
+    $('#contactResponse').removeClass('alert-success alert-danger');
+    $conForm.hide();
+    $conForm.before('<div class="loading">Loading ...</div>');
+
+    luminateExtend.api({
+      api: 'CRConsAPI',
+      form: $conForm,
+      callback: contactCallback,
+      requestType: 'POST',
+      requiresAuth: true
+    });
+  });
+
+
+/*************************** Interest Update **************************/
+
+window.interestCallback = {
+  error: function(data) {
+    $('.interestloading').hide();
+    $('#interest-form').show();
+    var errcode = data.errorResponse.code;
+    var response = data.errorResponse.message;
+    $('#interestResponse').html('Alert! Error Code: ' + errcode + ' Error Message: ' + response);
+    $('#interestResponse').addClass('alert-danger').show();
+  },
+  success: function(data) {
+    $('.interestloading').hide();
+    $('#interest-form').show();
+    var response = data.createOrUpdateConsResponse.message;
+    $('#interestResponse').html('Success! Thanks for updating your email subscription. ' + response);
+    $('#interestResponse').addClass('alert-success').show();
+  }
+};
+
+var updateInterest = function() {
+  var intForm = $('#interest-form');
+  intForm.hide();
+  intForm.before('<div class="interestloading">Loading ...</div>');
+  luminateExtend.api({
+    api: 'CRConsAPI',
+    form: intForm,
+    callback: interestCallback,
+    requestType: 'POST',
+    requiresAuth: true
+  });
+};
+
+$('#interest-form').submit(function(event) {
+  event.preventDefault();
+
+  var addInterests = [];
+  var removedInterests = [];
+
+  $('#interest-form input.interests:checked').map(function(){
+    addInterests.push($(this).val());
+  });
+  $('#add_interest_ids').val(addInterests.toString());
+
+  $('#interest-form input.interests:not(:checked)').map(function(){
+    removedInterests.push($(this).val());
+  });
+  $('#remove_interest_ids').val(removedInterests.toString());
+
+  updateInterest();
+});
+
+
+/************************ Email opt-in or opt-out *************************/
+
+checkOptinStatus = function() {
+  window.checkLoginStatusCallback = {
+    error: function(data) {
+      $('#statusResponse').html('');
+      $('#statusResponse').html('<p>Could not retrieve opt-in status.');
+    },
+    success: function(data) {
+      $('#statusResponse').html('');
+      var optinStatus = data.getConsResponse.email.accepts_email;
+      $('#email-opt-in, #email-opt-out').children('input[type="checkbox"]').prop('checked',false);
+      if (optinStatus === 'false') {
+        $('#optOutAlert').show();
+        $('#email-opt-in').show();
+        $('#email-opt-out').hide();
+      } else {
+        $('#optOutAlert').hide();
+        $('#email-opt-out').show();
+        $('#email-opt-in').hide();
+      }
+    }
+  }
+
+  luminateExtend.api({
+    api: 'CRConsAPI',
+    callback: checkLoginStatusCallback,
+    requestType: 'POST',
+    requiresAuth: true,
+    data: 'method=getUser&cons_id=[[S1:cons_id]]&fields=accepts_email&s_locale=[[S72:locale]]'
+  });
+};
+
+checkOptinStatus();
+
+window.updateCallback = {
+  error: function(data) {
+    $('.updateloading').hide();
+    $('#updateResponse').html('');
+    $('#updateResponse').removeClass('alert-success alert-danger').hide();
+    var errcode = data.errorResponse.code;
+    var response = data.errorResponse.message;
+    $('#updateResponse').html('Sorry, we are not able to update your settings. Please try <a href="UserLogin?logout=&NEXTURL=[[T1:https://{{LO_SECURE_DOMAIN}}/site/SPageServer?pagename={{PAGENAME}}]]">login</a> again. Error Code: ' + errcode + 'Error Message: ' + response);
+    $('#updateResponse').addClass('alert-danger').show();
+    checkOptinStatus();
+  },
+  success: function(data) {
+    $('.updateloading').hide();
+    $('#updateResponse').html('');
+    $('#updateResponse').removeClass('alert-success alert-danger').hide();
+    var response = data.updateConsResponse.message;
+    if(formType === "email-opt-out"){
+      $('#unsubModal').modal('show');
+    } else {
+      $('#updateResponse').html('Success! Your email status has been updated. ' + response);
+      $('#updateResponse').addClass('alert-success').show();
+    }
+    checkOptinStatus();
+  }
+};
+
+var updateUser = function(type) {
+  $('#'+type).hide();
+  $('#'+type).before('<div class="updateloading">Loading ...</div>');
+  luminateExtend.api({
+    api: 'CRConsAPI',
+    form: '#'+type,
+    callback: updateCallback,
+    requestType: 'POST',
+    requiresAuth: true
+  });
+};
+
+$('#submit-optout, #submit-optin').click(function(e) {
+  formType = $(this).parent('form').attr('id');
+  e.preventDefault();
+  updateUser(formType);
+});
+
+
+/************************ Unsubscribe Feedback Survey {{SURVEY_UNSUB_FEEDBACK}} *************************/
+
+window.feedbackCallback = {
+  error: function(data) {
+    $('#unsubModal .loading').hide();
+    $('#feedback-form').show();
+    var errcode = data.errorResponse.code;
+    var response = data.errorResponse.message;
+    $('#feedbackResponse').html('Alert! Error Code: ' + errcode + ' Error Message: ' + response);
+    $('#feedbackResponse').addClass('alert-danger').show();
+  },
+  success: function(data) {
+    var successResponse = data.submitSurveyResponse.success;
+    $('.loading').hide();
+    if(successResponse == 'false') {
+      var errMessage = data.submitSurveyResponse.errors.errorMessage;
+      $('#feedback-form').show();
+      $('#feedbackResponse').html('There was an error with your submission. Please try again. ' + errMessage);
+      $('#feedbackResponse').addClass('alert-danger').show();
+    } else {
+      $('#feedbackResponse').html('Thanks for your feedback.');
+      $('#feedbackResponse').addClass('alert-success').show();
+    }
+  }
+};
+
+$('#submit-feedback').click(function(e) {
+  var $feedForm = $('#feedback-form');
+  e.preventDefault();
+  $('#feedbackResponse').html('').hide();
+  $('#feedbackResponse').removeClass('alert-success alert-danger');
+  $feedForm.hide();
+  $feedForm.before('<div class="loading">Loading ...</div>');
+
+  luminateExtend.api({
+    api: 'CRSurveyAPI',
+    form: $feedForm,
+    callback: feedbackCallback,
+    requestType: 'POST',
+    requiresAuth: true
+  });
+});
+
+
+/************************ Receipt Request Survey {{SURVEY_RECEIPT}} *************************/
+
+window.receiptCallback = {
+  error: function(data) {
+    $('.loading').hide();
+    $('#receipt-form').show();
+    var errcode = data.errorResponse.code;
+    var response = data.errorResponse.message;
+    $('#receiptResponse').html('Alert! Error Code: ' + errcode + ' Error Message: ' + response);
+    $('#receiptResponse').addClass('alert-danger').show();
+  },
+  success: function(data) {
+    var successResponse = data.submitSurveyResponse.success;
+    $('.loading').hide();
+    if(successResponse == 'false') {
+      var errMessage = data.submitSurveyResponse.errors.errorMessage;
+      $('#receipt-form').show();
+      $('#receiptResponse').html('There was an error with your submission. Please try again. ' + errMessage);
+      $('#receiptResponse').addClass('alert-danger').show();
+    } else {
+      $('#receiptResponse').html('Success! Thanks for requesting your receipt. Our team will respond to your request within the next 5 business days.');
+      $('#receiptResponse').addClass('alert-success').show();
+    }
+  }
+};
+
+$('#submit-receipt').click(function(e) {
+  var $rctForm = $('#receipt-form');
+  e.preventDefault();
+  $('#receiptResponse').html('').hide();
+  $('#receiptResponse').removeClass('alert-success alert-danger');
+  $rctForm.hide();
+  $rctForm.before('<div class="loading">Loading ...</div>');
+
+  luminateExtend.api({
+    api: 'CRSurveyAPI',
+    form: $rctForm,
+    callback: receiptCallback,
+    requestType: 'POST',
+    requiresAuth: true
+  });
+});
+
+
+/*************************** Credit Card Update **************************/
+
+  window.ccUpdateCallback = {
+    error: function(data) {
+      $('.loading').hide();
+      $('#updateRecurringCreditCardInfo').show();
+      var errcode = data.errorResponse.code;
+      var response = data.errorResponse.message;
+      $('#ccUpdateResponse').html('Alert! Error Code: ' + errcode + ' Error Message : ' + response);
+      $('#ccUpdateResponse').addClass('alert-danger').show();
+    },
+    success: function(data) {
+      $('.loading').hide();
+      $('#updateRecurringCreditCardInfo').show();
+      $('#ccUpdateResponse').html('Success! Thanks for updating your credit card information.');
+      $('#ccUpdateResponse').addClass('alert-success').show();
+    }
+  };
+
+  var creditCardTransactionDetails = {};
+
+  document.addEventListener("checkoutComplete", function (response) {
+    if(response?.detail?.transactionToken) {
+      $('#checkout_transaction_token').val(response.detail.transactionToken);
+      $('#submit-credit-card-update-button').prop('disabled', false);
+      $('#submit-credit-card-update-button').trigger('click');
+    }
+  });
+
+  $('#update-credit-card-button').click(function() {
+    Blackbaud_OpenUpdateCardForm(creditCardTransactionDetails);
+  })
+
+  $('#updateRecurringCreditCardInfo').submit(function(e) {
+    e.preventDefault();
+    var $ccUpdateForm = $('#updateRecurringCreditCardInfo');
+    $('#ccUpdateResponse').html('').hide();
+    $('#ccUpdateResponse').removeClass('alert-success alert-danger');
+    $ccUpdateForm.hide();
+    $ccUpdateForm.before('<div class="loading">Loading ...</div>');
+
+    luminateExtend.api({
+      api: 'CRRecurringAPI',
+      form: $ccUpdateForm,
+      callback: ccUpdateCallback,
+      requestType: 'POST',
+      requiresAuth: true
+    });
+  });
+
+  function getRecurringGiftID() {
+    luminateExtend.api({
+      api: 'CRRecurringAPI',
+      data: 'method=getRecurringGifts&v=1.0',
+      callback: recurringGiftIDCallback,
+      requestType: 'POST',
+      requiresAuth: true
+    });
+  }
+
+  window.recurringGiftIDCallback = {
+    error: function (data) {
+      console.log('failed to get recurring gift ' + data);
+    },
+    success: function (response) {
+      if (response.getRecurringGiftsResponse.recurringGift) {
+        if (!Array.isArray(response.getRecurringGiftsResponse.recurringGift)) {
+          response.getRecurringGiftsResponse.recurringGift = [response.getRecurringGiftsResponse.recurringGift];
+        }
+        for (var i = 0; i < response.getRecurringGiftsResponse.recurringGift.length; i++) {
+          if (response.getRecurringGiftsResponse.recurringGift[i].status == "ACTIVE") {
+            $('#recurring_gift_id').val( response.getRecurringGiftsResponse.recurringGift[i].id );
+          }
+        }
+      }
+      luminateExtend.api({
+        api: 'CRRecurringAPI',
+        data: 'method=getRecurringGiftDetails&v=1.0&recurring_gift_id='+$('#recurring_gift_id').val(),
+        callback: {
+          success: function(response) {
+            if(response?.getRecurringGiftDetailsResponse?.recurringGiftDetails?.cardToken) {
+              creditCardTransactionDetails = {
+                Key: response.getRecurringGiftDetailsResponse.recurringGiftDetails.secureCheckoutKey,
+                CardToken: response.getRecurringGiftDetailsResponse.recurringGiftDetails.cardToken,
+                ClientAppName: "Luminate",
+                MerchantAccountId: response.getRecurringGiftDetailsResponse.recurringGiftDetails.merchantAccountId,
+                languageLocale: "en-CA",
+                zone: portalConfig.blackbaudZone
+              }
+              $('#update-credit-card-button').prop('disabled', false);
+            } else {
+              console.error('Failed to load credit card gift details:');
+              console.log(response);
+            }
+          },
+          error: function(data) {
+            console.log('failed to get recurring gift details' + data);
+          }
+        },
+        requestType: 'POST',
+        requiresAuth: true
+      });
+    }
+  };
+
+  getRecurringGiftID();
+
+
+  $("#toggleButton").click(function(){
+      $("#ccUpdate").slideToggle(300);
+      $("#toggleButton").hide();
+  });
+
+});
+</script>

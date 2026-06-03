@@ -1,0 +1,41 @@
+<!-- Generic reusable block: reus_supporter_centre_meta -->
+<!-- Injected at the <meta> level, before <body>. -->
+<!-- Rebrand: replace {{TOKENS}} (see brand.config.md) -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta property="og:title" content="[[S24]]" />
+<link rel="shortcut icon" href="{{ORG_FAVICON_URL}}" type="image/vnd.microsoft.icon" />
+<meta property="og:site_name" content="{{ORG_OG_SITE_NAME}}"/>
+<meta property="og:url" content="[[S8]]" />
+<meta property="og:description" content="{{ORG_META_DESCRIPTION}}" />
+<meta property="og:image" content="{{ORG_SHARE_IMAGE}}" />
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:creator" content="{{ORG_TWITTER_HANDLE}}">
+<meta name="twitter:title" content="[[S24]]">
+<meta name="twitter:description" content="{{ORG_META_DESCRIPTION}}">
+<meta name="twitter:image:src" content="{{ORG_SHARE_IMAGE}}">
+
+<!-- Organization-wide site stylesheet (optional — keep if your LO instance has one) -->
+[[S51:reus_general_wrapper_2016_stylesheet]]
+
+<!-- Portal stylesheet (the genericized theme.css, loaded as a reusable content block) -->
+[[S51:reus_supporter_centre_stylesheet]]
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+
+<!-- Set session var for conditional content purposes -->
+[[U0:supCentre=true]]
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.js"></script>
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+
+<!-- Font Awesome 6 FREE (no Pro kit / no license required).
+     Icons in markup use `fas` (solid) / `far` (regular) free classes. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+[[S51:reus_supporter_centre_js]]

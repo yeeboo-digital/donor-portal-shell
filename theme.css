@@ -1,0 +1,567 @@
+/* ============================================================
+   Donor Portal — Theme
+   Brand literals are expressed as CSS custom properties.
+   To re-brand: edit the :root values below. Nothing else here
+   should need to change for a colour/font swap.
+   ============================================================ */
+
+:root {
+    /* Primary brand colour */
+    --brand-primary: #0066cc;       /* example placeholder — set your brand colour */
+    --brand-primary-dark: #004f9e;  /* button hover */
+    --brand-accent: #31a19a;        /* secondary hover (social link) */
+
+    /* Ink / neutrals */
+    --brand-ink: #000;
+    --brand-ink-soft: #222;
+    --brand-muted: #444;
+    --brand-muted-2: #454545;
+    --brand-border: #ccc;
+    --brand-tab-idle: #eee;
+
+    /* Type & shape */
+    --brand-font: "Open Sans", sans-serif;
+    --brand-radius: 50px;           /* unified button radius */
+}
+
+body {
+    min-width: 320px;
+    color: var(--brand-ink) !important;
+}
+
+/* ---------- Footer (desktop overrides) ---------- */
+@media screen and (min-width: 992px) {
+    footer .branding { display: inline-block !important; }
+    footer { padding: 30px 0 !important; text-align: left !important; }
+    footer .text {
+        text-align: left !important;
+        display: inline-block !important;
+        width: calc(100% - 100px) !important;
+        padding-right: 40px !important;
+    }
+    footer .text .label { margin: -25px 0 15px !important; }
+    footer .social {
+        text-align: left !important;
+        border-left: 1px dotted rgba(35,31,32,0.2) !important;
+        margin-left: -60px !important;
+        padding-left: 60px !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+    }
+    footer .social li { margin: 0 !important; }
+    .social a svg { width: 30px !important; height: 30px !important; }
+}
+
+@media screen and (max-width: 991px) {
+    footer .social .label { text-align: center !important; margin-right: 0 !important; }
+}
+
+@media screen and (max-width: 550px) {
+    header div.col-xs-7.col-sm-6 img { width: 100%; }
+}
+
+/* ---------- Buttons ---------- */
+#submit-contact,
+#submit-interest,
+#submit-optout {
+    color: #fff !important;
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    text-decoration: none !important;
+    background-image: none;
+    padding: 8px 20px;
+    border-radius: var(--brand-radius);
+    font-weight: bold;
+}
+
+#submit-receipt,
+.btn.btn-primary {
+    color: #fff !important;
+    background-color: var(--brand-ink);
+    border-color: var(--brand-ink);
+    text-decoration: none !important;
+    background-image: none;
+    padding: 8px 20px;
+    border-radius: var(--brand-radius);
+    font-weight: bold;
+}
+
+label { white-space: normal; }
+.mb-3 { margin-bottom: 1.25rem; }
+.btn { font-weight: bold !important; }
+
+a.btn,
+a.btn:visited,
+.btn {
+    padding: 8px 20px;
+    border-radius: var(--brand-radius);
+}
+
+a.btn,
+a.btn:visited,
+.btn-primary {
+    color: #fff !important;
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    text-decoration: none !important;
+    background-image: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+}
+
+input#submit {
+    color: #fff !important;
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    text-decoration: none !important;
+    background-image: none;
+    border-radius: var(--brand-radius);
+    border-style: none;
+    padding: 5px 15px;
+}
+
+input#submit:hover {
+    background-color: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    box-shadow: 0px -4px 4px rgb(183 183 183 / 25%);
+    margin-top: 3rem;
+    padding: 20px 0;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+footer .social { margin: 0 0 20px; }
+
+footer .social a {
+    transition: all 0.2s ease 0s;
+    color: var(--brand-ink-soft);
+    display: block;
+    padding: 15px 0 15px 35px;
+    margin: 0 0 1px 0;
+    position: relative;
+    line-height: 1;
+}
+
+footer .social a svg {
+    fill: var(--brand-muted);
+    position: absolute;
+    opacity: 1;
+    top: 0;
+    left: 0;
+}
+
+footer .social li { display: inline-block; margin: 0 5px; }
+footer .social ul { display: block; padding: 0; }
+
+footer .social .label {
+    display: block;
+    margin-bottom: 15px;
+    position: relative;
+    color: var(--brand-ink-soft);
+    text-align: left;
+    padding: 0;
+}
+
+footer .social {
+    text-align: center;
+    padding: 30px 0 0;
+    border-top: 1px dotted rgba(35,31,32,0.1);
+}
+
+/* Social brand-colour hovers (platform colours — intentionally literal) */
+footer .social a:hover.bscms_social_networks_facebook svg,
+footer .social a:focus.bscms_social_networks_facebook svg { fill: #3b5998; }
+footer .social a:hover.bscms_social_networks_instagram svg,
+footer .social a:focus.bscms_social_networks_instagram svg { fill: #e95950; }
+footer .social a:hover.bscms_social_networks_twitter svg,
+footer .social a:focus.bscms_social_networks_twitter svg { fill: #55acee; }
+footer .social a:hover.bscms_social_networks_tumblr svg,
+footer .social a:focus.bscms_social_networks_tumblr svg { fill: #32506d; }
+
+.social a:hover svg, .social a:focus svg { opacity: 1; fill: #231F20; }
+.social a:hover, .social a:focus { color: var(--brand-accent); }
+
+.social li { display: inline-block; font-size: 14px; margin-right: 5px; }
+
+.social a svg {
+    transition: all 0.2s ease 0s;
+    width: 40px;
+    height: 40px;
+    fill: var(--brand-muted);
+    position: relative;
+    top: 7px;
+}
+
+.bscms_social_networks_tumblr,
+.bscms_social_networks_snapchat,
+.bscms_social_networks_linkedin,
+.bscms_social_networks_instagram,
+.bscms_social_networks_facebook { display: inline-block; text-indent: -9999px; }
+
+.social .label { font-size: 16px; font-weight: 700; margin-right: 20px; }
+
+footer .footer-links { font-size: 14px; margin: 0; margin-top: 25px; padding: 0; }
+footer .footer-links li { display: inline-block; margin-right: 15px; }
+footer .footer-links li a { color: var(--brand-primary); text-decoration: underline; }
+
+.label { text-transform: uppercase; margin: 0 0 5px; display: inline-block; }
+
+footer .copyright { font-size: 14px; margin: 0 0 5px; color: var(--brand-muted); }
+
+footer .text .label {
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0 0 15px;
+    color: var(--brand-ink);
+    white-space: normal !important;
+    padding: 0;
+}
+
+footer .text { text-align: center; display: inline-block; width: auto; }
+
+footer .branding {
+    fill: var(--brand-primary);
+    width: 70px;
+    height: 70px;
+    display: none;
+    margin-right: 20px;
+    top: 0;
+    position: relative;
+    vertical-align: top;
+}
+
+svg:not(:root) { overflow: hidden; }
+
+/* ---------- Wrapper base ---------- */
+#supp-wrapper * {
+    font-family: var(--brand-font) !important;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#supp-wrapper { width: 100%; }
+
+/* FA: switched from Pro (fal/far) to FA Free. Icons in markup use `fas`.
+   Free webfont sets its own family, so no Pro family override is needed. */
+
+header {
+    box-shadow: 0px 4px 4px rgb(183 183 183 / 25%);
+    padding: 15px 0;
+    margin-bottom: 3rem;
+}
+
+h3 {
+    font-weight: 600 !important;
+    font-size: 25px !important;
+    line-height: 34px !important;
+    color: var(--brand-ink) !important;
+}
+
+#login-info ul { font-size: 16px; line-height: 22px; color: var(--brand-muted-2); padding-left: 20px; }
+#login-info ul li { font-size: 16px; line-height: 22px; color: var(--brand-ink); }
+
+header div.col-xs-5.text-right { padding-top: 3.2rem; padding-bottom: 3.2rem; }
+
+header div.col-xs-5.text-right a,
+header div.col-xs-5.text-right a:hover,
+header div.col-xs-5.text-right a:focus,
+header div.col-xs-5.text-right a:visited,
+header div.col-xs-5.text-right a:link,
+header div.col-xs-5.text-right a:active,
+header div.col-xs-5.text-right span.divider {
+    font-size: 1.8rem;
+    color: var(--brand-ink);
+}
+
+header div.col-xs-5.text-right a { text-decoration: none; }
+header div.col-xs-5.text-right a.active { font-weight: 700; text-decoration: underline; }
+
+button#login {
+    background: var(--brand-primary);
+    border-radius: var(--brand-radius);
+    border: none;
+    width: 100%;
+}
+
+#supp-wrapper a,
+#supp-wrapper a:link,
+#supp-wrapper a:active { color: var(--brand-primary); text-decoration: underline; }
+
+#supp-wrapper a:focus,
+#supp-wrapper a:hover { color: var(--brand-ink-soft); text-decoration: underline; }
+
+#supp-wrapper h1 {
+    font-weight: bold;
+    font-size: 30px;
+    line-height: 41px;
+    color: var(--brand-primary);
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+#supp-wrapper h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--brand-ink-soft);
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.strong { font-weight: bold; }
+
+/* ---------- Login section ---------- */
+#supp-greeting { text-align: right; margin-bottom: 20px; }
+#supp-greeting a { white-space: pre; }
+.supp-locale { margin-right: 10px; }
+.supp-locale a { display: inline-block; margin: 0 5px; }
+.supp-locale a.active { color: inherit !important; text-decoration: none !important; }
+#supp-login { width: 100%; }
+#LogonForm label { text-align: left; }
+#LogonForm .Hint { font-size: 0.8em; display: inline-block; margin-bottom: 15px; }
+
+/* ---------- Layout ---------- */
+#supp-content { margin-top: 30px; }
+#supp-main { margin-bottom: 30px; }
+
+/* ---------- Tab menu ---------- */
+#tab-menu { display: flex; width: 100%; position: relative; }
+
+.tablink {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 100%;
+    background: var(--brand-tab-idle);
+    text-align: center;
+    transition: all 0.3s;
+    padding: 0px 10px;
+}
+
+.tabtitle,
+.tablink i { transition: all 0.3s; }
+
+#tab-menu > div:last-child { margin-right: 0; }
+
+.tabtitle {
+    background: var(--brand-tab-idle);
+    color: var(--brand-ink);
+    font-size: 15px;
+    text-transform: uppercase;
+    line-height: 17px;
+    padding: 30px 0px;
+    word-break: break-word;
+}
+
+.tablink i {
+    font-size: 22px !important;
+    margin-right: 5px;
+    color: var(--brand-ink);
+}
+
+.tablink:hover .tabtitle,
+.tablink:hover,
+.tablink:hover i { background: var(--brand-primary); color: #fff !important; }
+.tablink:hover .tabtitle { font-weight: bold; }
+
+.tablink.active { border-color: var(--brand-primary); background-color: var(--brand-primary); }
+.tablink.active .tabtitle { font-weight: bold; }
+
+.tablink.active::after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: -32px;
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 20px solid var(--brand-primary);
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.tablink.active .tabtitle,
+.tablink.active i { background: var(--brand-primary); color: #fff; }
+
+#tab-menu .tablink.active:first-child + .tablink::after {
+    content: '';
+    display: block;
+    width: 2px;
+    background: var(--brand-ink);
+    height: 80%;
+    position: absolute;
+    right: 0;
+}
+
+#tab-menu .tablink:not(.active):first-child + .tablink:not(.active):nth-child(2)::before {
+    content: '';
+    display: block;
+    width: 2px;
+    background: var(--brand-ink);
+    height: 80%;
+    position: absolute;
+    left: 0;
+}
+
+#tab-content { border: 2px solid var(--brand-primary); width: 100%; padding: 30px; }
+.tab-container { display: none; }
+
+/* ---------- Sidebar ---------- */
+#supp-sidebar a,
+#supp-sidebar a:link,
+#supp-sidebar a:active { color: var(--brand-ink-soft); text-decoration: underline; }
+#supp-sidebar a:focus,
+#supp-sidebar a:hover { color: var(--brand-primary); text-decoration: underline; }
+
+@media (max-width: 767px) {
+    .tablink { flex-direction: column; }
+    .tablink i { padding-top: 30px; margin-right: 0; }
+    .tabtitle { padding: 15px 0 30px 0; }
+}
+
+@media (max-width: 479px) {
+    .supp-locale { margin-right: 0; margin-bottom: 10px; display: block; }
+}
+
+/* ---------- Giving ---------- */
+#lastgift {
+    border: 2px solid var(--brand-primary);
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+#lastgift h3 { font-size: 18px !important; margin-top: 0; }
+p.lastgift-amount { font-size: 30px !important; color: var(--brand-primary); margin-bottom: 0; }
+
+.testonly { display: none; }
+
+/* ---------- KeepAlive dialogue ---------- */
+.mask { background: rgba(0, 0, 0, 0.5); }
+#keepAlive_c { background: #f2dede; padding: 10px; border: 1px solid #999; }
+#keepAlive .ft { margin-top: 10px; }
+.yui-panel-container .container-close { display: none; }
+.yui-button button {
+    background-color: var(--brand-primary);
+    color: #fff !important;
+    padding: 3px 8px;
+    margin-right: 10px;
+}
+
+/* ---------- Forms ---------- */
+.contact-locale { display: block; margin-bottom: 20px; }
+.contact-locale span.langchoice { font-weight: bold; font-size: 110%; }
+.contact-locale label { padding-top: 7px; margin-bottom: 0; text-align: right; }
+.responseMessage { display: none; }
+.form-control { border-radius: 0; }
+
+/* ---------- Receipt request ---------- */
+#supp-wrapper h3.ObjTitle {
+    font-size: 26px;
+    color: var(--brand-primary);
+    padding: 0;
+    margin: 0 0 15px 0;
+    font-weight: normal;
+}
+#supp-wrapper form h3.ObjTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--brand-ink-soft);
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+/* ---------- Service Center ---------- */
+#supp-wrapper .cons-nav { display: none; }
+#appAreaNoWidthClearFix { max-width: 61em; width: 100%; }
+#recurring-div-content div.left-block { width: 48%; }
+#recurring-div-content div.right-block { width: 48%; }
+#edit-currency-field { display: none; }
+
+@media (max-width: 767px) {
+    #recurring-div-content div.left-block { float: none; width: 100%; }
+    #recurring-div-content div.right-block { float: none; width: 100%; }
+}
+
+/* ---------- Custom checkbox ---------- */
+[type="checkbox"] { position: absolute; left: -9999px; }
+
+[type="checkbox"]:before {
+    content: '';
+    position: absolute;
+    left: 9999px;
+    top: -2px;
+    width: 29px;
+    height: 27px;
+    border: 1px solid var(--brand-border);
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .1);
+    transition: all .25s;
+}
+
+[type="checkbox"]:not(:checked):hover:before,
+[type="checkbox"]:not(:checked):focus:before { border-color: var(--brand-primary); }
+
+[type="checkbox"]:checked:before { border-color: var(--brand-primary); background: var(--brand-primary); }
+
+[type="checkbox"]:not(:checked):after { opacity: 0; transform: scale(0); }
+
+[type="checkbox"]:after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 10003px;
+    transition: all .25s;
+    /* white check mark — brand-neutral */
+    background-image: url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" width="21" height="23" version="1.1" viewBox="0 0 5.5562 6.0854"> <path d="m.41341 2.9648 1.695 2.7167 3.0533-5.268" fill="none" stroke="%23FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width=".79375"/> </svg>');
+    background-repeat: no-repeat;
+    height: 20px;
+    width: 20px;
+    background-size: 20px 20px;
+}
+
+/* ---------- Recurring billing screens ---------- */
+#recurring-div-content .banner-header { height: auto; padding: 20px 15px; border-radius: 5px; }
+#recurring-div-content #edit_edit_payment_information.large-text {
+    font-size: 30px;
+    line-height: 41px;
+    color: var(--brand-primary);
+}
+#recurring-div-content .gray-text { color: var(--brand-ink); }
+#recurring-div-content .footer-block { border-radius: 5px; }
+
+#recurring-div-content,
+#recurring-div-content p, #recurring-div-content li, #recurring-div-content ol,
+#recurring-div-content ul, #recurring-div-content table, #recurring-div-content tr,
+#recurring-div-content td, #recurring-div-content th, #recurring-div-content .explicit,
+#recurring-div-content textarea, #recurring-div-content input,
+#recurring-div-content select, #recurring-div-content option {
+    font-family: var(--brand-font) !important;
+    font-size: 16px !important;
+}
+
+#msg_cat_billing_update_payment_info_button {
+    color: #fff !important;
+    background: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+    text-decoration: none !important;
+    background-image: none !important;
+}
+
+#updateRecurringCreditCardInfo input::-webkit-outer-spin-button,
+#updateRecurringCreditCardInfo input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#updateRecurringCreditCardInfo input[type=number] { -moz-appearance: textfield; }
+
+.input-group { width: 100%; }
+#ccUpdate { display: none; }
